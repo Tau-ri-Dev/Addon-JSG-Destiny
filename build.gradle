@@ -58,6 +58,9 @@ minecraft {
         data {
             workingDirectory project.file('run-data')
 
+            property("mixin.env.remapRefMap", "true")
+            property("mixin.env.refMapRemappingFile", "${projectDir}/build/createSrgToMcp/output.srg")
+
             args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/'),
             '--existing-mod', "jsg_core"
         }
@@ -74,36 +77,22 @@ repositories {
         name = 'MinecraftForge'
         url = 'https://maven.minecraftforge.net/'
     }
-
     maven {
-        name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
-    }
-
-    maven {
-        name = "Jared's maven"
-        url = "https://blamejared.com"
-    }
-
-    maven {
-        url = 'https://modmaven.dev'
+        name = 'JitPack'
+        url = 'https://jitpack.io'
     }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    implementation(fg.deobf("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false })
-
-    implementation(fg.deobf("eu.tauridev:jsg-${minecraft_version}:${jsg_version}:") { transitive = false })
-
-    //JEI
-    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
-    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
-    runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
-
-    //Tag viewer
-    runtimeOnly fg.deobf("maven.modrinth:tag-tooltips:a0H0FGkF")
+    if (building_release == "true") {
+        implementation(fg.deobf("com.github.Tau-ri-Dev:Mod-JSGCore-public:${minecraft_version}-${core_version}"))
+        implementation(fg.deobf("com.github.Tau-ri-Dev:Mod-JSG:${minecraft_version}-${jsg_version}"))
+    } else {
+        implementation(fg.deobf("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false })
+        implementation(fg.deobf("eu.tauridev:jsg-${minecraft_version}:${jsg_version}:") { transitive = false })
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {
