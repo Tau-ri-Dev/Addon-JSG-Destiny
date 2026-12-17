@@ -21,7 +21,7 @@ jobs:
       - name: Setup Java (JDK)
         uses: actions/setup-java@v5
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
           cache: 'gradle'
 
@@ -31,7 +31,7 @@ jobs:
       - name: Remove minecraft version from the mod version
         id: version
         run: |
-          CLEAN_VERSION="${GITHUB_REF_NAME#1.20.1-}"
+          CLEAN_VERSION="${GITHUB_REF_NAME#1.21.1-}"
           echo "clean_version=$CLEAN_VERSION" >> $GITHUB_OUTPUT
 
       - name: Run datagen
@@ -40,7 +40,7 @@ jobs:
       #- name: Build server-jar
       #  run: ./gradlew server:jar -Pbuilding_release=true -Pmod_version=${{ steps.version.outputs.clean_version }}
 
-      - name: Build project & gen JavaDoc
+      - name: Build project
         env:
           # through a variable, so the token is never pasted into the script itself
           FASTSTATS_TOKEN: ${{ secrets.FASTSTATS_TOKEN }}
@@ -111,9 +111,9 @@ jobs:
           version-type: ${{ steps.type.outputs.type }}
           changelog-file: dist/changelog.md
 
-          loaders: forge
-          game-versions: 1.20.1
-          java: 17
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
 
           # replaces the dependencies from mods.toml, where the mod id of Core (jsg_core) is not its Modrinth slug
           dependencies: |
@@ -130,9 +130,9 @@ jobs:
           RELEASE_TYPE: ${{ steps.type.outputs.type }}
           CHANGELOG: dist/changelog.md
           MOD_JAR: dist/jsg-destiny-${{ github.ref_name }}.jar
-          MINECRAFT_VERSION: 1.20.1
-          LOADER: Forge
-          JAVA_VERSION: 17
+          MINECRAFT_VERSION: 1.21.1
+          LOADER: NeoForge
+          JAVA_VERSION: 21
           # Slugs of the projects this mod needs, the API takes slugs, not ids (JSG: Core is project 1755900)
           REQUIRED_PROJECTS: jsg-core jsg
         run: |
