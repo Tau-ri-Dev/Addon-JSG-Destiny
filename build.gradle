@@ -64,17 +64,8 @@ repositories {
         url = "https://maven.blamejared.com/"
     }
     maven {
-        url "https://maven.squiddev.cc"
-        content {
-            includeGroup("cc.tweaked")
-        }
-    }
-    maven {
-        name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
-        content {
-            includeGroup "maven.modrinth"
-        }
+        name = 'JitPack'
+        url = 'https://jitpack.io'
     }
 
     // Metrics
@@ -91,17 +82,13 @@ configurations {
 dependencies {
     compileOnly "org.jspecify:jspecify:1.0.0"
 
-    implementation("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false }
-    implementation("eu.tauridev:jsg-${minecraft_version}:${jsg_version}:") { transitive = false }
-
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-
-    // CC:Tweaked keeps the "-forge" artifact naming for its NeoForge builds on 1.21.1
-    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-core-api:${cct_version}"
-    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cct_version}"
-    localRuntime "cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cct_version}"
+    if (building_release == "true") {
+        implementation("com.github.Tau-ri-Dev:Mod-JSGCore-public:${minecraft_version}-${core_version}")
+        implementation("com.github.Tau-ri-Dev:Mod-JSG:${minecraft_version}-${jsg_version}")
+    } else {
+        implementation("eu.tauridev:jsg-core-${minecraft_version}:${core_version}:") { transitive = false }
+        implementation("eu.tauridev:jsg-${minecraft_version}:${jsg_version}:") { transitive = false }
+    }
 
     // Metrics
     implementation "dev.faststats.metrics:neoforge:${faststats_version}"
